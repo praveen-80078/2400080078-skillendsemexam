@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Live Student Search</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    input { width: 300px; padding: 8px; margin-bottom: 20px; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 5px 0; }
+  </style>
+</head>
+<body>
+
+  <h2>Student List</h2>
+  <input type="text" id="searchInput" placeholder="Search by name or roll number...">
+
+  <ul id="studentList">
+    <li data-name="Alice Johnson" data-roll="101">Alice Johnson - 101</li>
+    <li data-name="Bob Smith" data-roll="102">Bob Smith - 102</li>
+    <li data-name="Charlie Lee" data-roll="103">Charlie Lee - 103</li>
+    <li data-name="Diana Patel" data-roll="104">Diana Patel - 104</li>
+    <li data-name="Ethan Kumar" data-roll="105">Ethan Kumar - 105</li>
+  </ul>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const studentList = document.getElementById('studentList');
+    const students = studentList.getElementsByTagName('li');
+
+    searchInput.addEventListener('input', function() {
+      const query = this.value.toLowerCase();
+      for (let student of students) {
+        const name = student.getAttribute('data-name').toLowerCase();
+        const roll = student.getAttribute('data-roll').toLowerCase();
+        if (name.includes(query) || roll.includes(query)) {
+          student.style.display = '';
+        } else {
+          student.style.display = 'none';
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
